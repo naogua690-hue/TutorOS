@@ -1,0 +1,240 @@
+:root {
+  --tutor-surface: #f6f8fa;
+  --tutor-control: #eef1f5;
+  --tutor-control-hover: #e4e9ef;
+  --tutor-action: #2563eb;
+  --tutor-text: #172033;
+  --tutor-muted: #475569;
+  --tutor-focus: 0 0 0 3px rgba(49, 134, 255, 0.14);
+  --tutor-motion: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 1440px;
+  padding-top: 3.25rem;
+}
+
+@media (min-width: 1024px) {
+  [data-testid="stMainBlockContainer"] { padding-inline: clamp(1.5rem, 3vw, 3rem); }
+}
+
+[data-testid="stMain"] h1 { font-size: 2rem; letter-spacing: -.03em; }
+[data-testid="stMain"] h3 { font-size: 1.18rem; }
+[data-testid="stMain"] .stAlert { margin-bottom: .25rem; }
+[data-testid="stMain"] [data-testid="stVerticalBlock"] { gap: .75rem; }
+
+:is([data-testid="stExpander"] details, [class*="st-key-tutor_card_"],
+    [class*="st-key-prep_card_"], [class*="st-key-prep_result_"]) {
+  border: 0 !important;
+  border-radius: 12px;
+  background: var(--tutor-surface);
+}
+
+[data-testid="stExpander"] details > summary { border-radius: 12px; }
+[data-testid="stExpanderDetails"] { border-top: 0 !important; }
+.st-key-prep_result_empty { padding: .875rem 1rem; }
+[data-testid="stForm"] { border: 0; }
+
+[data-testid="stAppViewContainer"] button,
+[data-testid="stDialog"] button,
+[data-testid="stPopoverBody"] button {
+  border-radius: 8px;
+  transition: all var(--tutor-motion);
+}
+
+button:is([data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"]) {
+  background: var(--tutor-control);
+  border: 0;
+  color: var(--tutor-text);
+}
+
+button:is([data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"]):hover:not(:disabled) {
+  background: var(--tutor-control-hover);
+  color: var(--tutor-text);
+}
+
+button:is([data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"]):disabled {
+  opacity: .5;
+}
+
+button[data-testid="stBaseButton-tertiary"],
+button[data-testid="stPopoverButton"][kind="tertiary"] {
+  border: 0;
+  background: transparent;
+  color: var(--tutor-muted);
+}
+
+button[data-testid="stBaseButton-tertiary"]:hover:not(:disabled) { color: var(--tutor-action); }
+[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
+  background: #e5edff;
+  color: #1746a2;
+  border: 0;
+}
+
+[class*="st-key-student_open_"] button[data-testid="stBaseButton-primary"] {
+  background: #e5edff;
+  color: #1746a2;
+  border: 0;
+}
+
+[data-testid="stAppViewContainer"] button:active:not(:disabled),
+[data-testid="stPopoverBody"] button:active:not(:disabled),
+[data-testid="stDialog"] button:active:not(:disabled) { transform: scale(.97); }
+
+:is([data-testid="stTextInputRootElement"], [data-testid="stTextAreaRootElement"],
+    [data-testid="stNumberInputContainer"], [data-testid="stDateInputField"],
+    [data-testid="stSelectbox"] div:has(> input[role="combobox"]),
+    [data-testid="stMultiSelect"] div:has(> [data-testid="stMultiSelectTagsContainer"])) {
+  border-radius: 8px;
+  transition: all var(--tutor-motion);
+}
+
+:is([data-testid="stTextInputRootElement"], [data-testid="stTextAreaRootElement"],
+    [data-testid="stNumberInputContainer"], [data-testid="stDateInputField"],
+    [data-testid="stSelectbox"] div:has(> input[role="combobox"]),
+    [data-testid="stMultiSelect"] div:has(> [data-testid="stMultiSelectTagsContainer"])):focus-within:not([data-has-error]):not(:has([aria-invalid="true"])) {
+  border-color: transparent;
+  box-shadow: var(--tutor-focus);
+}
+
+button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--tutor-action);
+  outline-offset: 2px;
+}
+
+[data-testid="stPills"] button { border-radius: 8px; }
+:is(.st-key-prep_course_kinds, [class*="_fields_"][class*="_kinds"]) button { border-radius: 999px; }
+
+.prep-context-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+  min-height: 2.75rem;
+  padding: .5rem .875rem;
+  border-radius: 12px;
+  background: rgba(246, 248, 250, .82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--tutor-muted);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prep-context-label { min-width: 0; overflow-wrap: anywhere; }
+.prep-budget {
+  padding: .25rem .55rem;
+  border-radius: 999px;
+  background: #e7eefc;
+  color: #24447f;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[class*="st-key-prep_props_"] [data-testid="stPopoverButton"] {
+  min-height: 2rem;
+  border: 0;
+  padding: .125rem .5rem;
+  background: var(--tutor-control);
+  color: var(--tutor-muted);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[class*="st-key-prep_props_"] [data-testid="stPopoverButton"]:hover {
+  background: var(--tutor-control-hover);
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  [data-testid="stHorizontalBlock"][class*="st-key-prep_props_"] {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: .25rem;
+  }
+  [class*="st-key-prep_props_"] > [data-testid="stLayoutWrapper"],
+  [class*="st-key-prep_props_"] [data-testid="stPopover"] { width: 100%; min-width: 0; }
+  [class*="st-key-prep_props_"] [data-testid="stPopoverButton"] {
+    width: 100%;
+    min-width: 0;
+    padding-inline: .3125rem;
+    white-space: nowrap;
+  }
+  [class*="st-key-prep_props_"] [data-testid="stPopoverButton"] p { font-size: .75rem; }
+  [class*="st-key-prep_props_"] [data-testid="stPopoverButton"] :is(svg, [data-testid="stIconMaterial"]) {
+    display: none;
+  }
+}
+
+[class*="st-key-prep_split_"] > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+  min-width: 0;
+}
+
+/* Keep one filled action when configuration and an actionable result are both visible. */
+[class*="st-key-prep_split_"] > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]:has(
+  > [data-testid="stColumn"]:first-child button[data-testid="stBaseButton-primary"]:enabled
+) > [data-testid="stColumn"]:last-child button[data-testid="stBaseButton-primary"] {
+  color: #1746a2;
+  background: #e5edff;
+  border: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([class*="st-key-tutor_card_"], [class*="st-key-prep_card_"], [class*="st-key-prep_result_"]) {
+    transition: all var(--tutor-motion);
+  }
+  :is([class*="st-key-tutor_card_"], [class*="st-key-prep_card_"], [class*="st-key-prep_result_"]):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 20px rgba(23, 32, 51, .07);
+  }
+}
+
+@media (max-width: 1023px) {
+  [class*="st-key-prep_split_"] > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  [class*="st-key-prep_split_"] > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 640px) { .st-key-profile_back { display: none; } }
+@media (max-width: 639px) {
+  [data-testid="stMainBlockContainer"] { padding: 4rem 1rem 3rem; }
+  [data-testid="stMain"]:has(.st-key-profile_list_hidden) [data-testid="stColumn"]:has(.st-key-student_create_toggle),
+  [data-testid="stColumn"]:has(.st-key-profile_list_hidden),
+  [data-testid="stColumn"]:has(.st-key-profile_detail_hidden) { display: none; }
+
+  [class*="st-key-prep_actions_"] { justify-content: flex-end; gap: .375rem; }
+  [class*="st-key-prep_actions_"] button { min-height: 2.75rem; }
+  [class*="st-key-prep_props_"] [data-testid="stPopoverButton"] { min-height: 2.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --tutor-motion: 0s; }
+  [data-testid="stAppViewContainer"] button,
+  [data-testid="stPopoverBody"] button,
+  [data-testid="stDialog"] button,
+  [class*="st-key-tutor_card_"],
+  [class*="st-key-prep_card_"],
+  [class*="st-key-prep_result_"] { transition: none !important; transform: none !important; }
+}
+.st-key-cold_start {
+    width: min(100%, 620px);
+    margin: clamp(24px, 7vh, 84px) auto 0;
+}
+.st-key-cold_start [data-testid="stForm"] {
+    padding: 0;
+}
+[data-testid="stSidebar"] [data-testid="stSegmentedControl"] button {
+    border-radius: 999px;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-testid="stSidebar"] [data-testid="stSegmentedControl"] button {
+        transition: none;
+    }
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tutoros-typst"
+version = "0.3.0"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2,<3", "typst", "tex2typst", "pypdf", "Pillow>=10"]
+
+[project.entry-points.pyinstaller40]
+hook-dirs = "tutoros_typst:get_hook_dirs"
+
+[tool.setuptools]
+packages = ["tutoros_typst", "tutoros_typst.ast", "tutoros_typst.compiler", "tutoros_typst.renderer"]
+package-dir = { tutoros_typst = "." }
+
+[tool.setuptools.package-data]
+tutoros_typst = ["hooks/*.py", "templates/**/*", "vendor/exam_zh_next/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/test_adapter_and_schema.py", "../tests/test_escaper.py", "../tests/test_mixed_exam_e2e.py", "../tests/test_pdf_export_api.py"]
+pythonpath = [".."]

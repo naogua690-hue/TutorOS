@@ -1,0 +1,21 @@
+[project]
+name = "tutoros-exam-engine"
+version = "2.0.0"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2,<3", "python-docx>=1.1.2", "typst", "tex2typst", "pypdf", "Pillow>=10"]
+
+[project.optional-dependencies]
+pdf-mineru = ["mineru[pipeline]>=2.5,<2.6"]
+pdf-docling = ["docling>=2.60,<3", "rapidocr>=3.3,<4", "onnxruntime>=1.20,<2"]
+
+[project.entry-points.pyinstaller40]
+hook-dirs = "tutoros_typst:get_hook_dirs"
+
+[tool.setuptools.packages.find]
+include = ["backend.exam_engine*", "tutoros_typst", "tutoros_typst.ast", "tutoros_typst.compiler", "tutoros_typst.renderer"]
+
+[tool.setuptools.package-data]
+tutoros_typst = ["hooks/*.py", "templates/**/*", "vendor/exam_zh_next/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

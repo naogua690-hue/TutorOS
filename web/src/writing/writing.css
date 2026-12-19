@@ -1,0 +1,15 @@
+.writing-work section{margin:1rem 0;padding:clamp(1rem,2vw,1.7rem);background:var(--card);border:1px solid var(--line);border-radius:18px}.writing-fields{display:grid;gap:1rem;margin:0;border:0;padding:0}.writing-fields button{justify-self:start}.writing-work label{display:grid;gap:.4rem}.writing-work textarea,.writing-work select,.writing-work input{width:100%;min-width:0;box-sizing:border-box}.writing-pair,.writing-scores{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}.writing-scores>div,.writing-diff{padding:.85rem;border:1px solid var(--line);border-radius:12px;margin:.6rem 0}.writing-work p{white-space:pre-wrap;overflow-wrap:anywhere}.writing-work del{background:#fae0df;color:#84232d}.writing-work ins,.writing-tag{background:var(--bud);color:var(--deep)}.writing-tag{padding:.2rem .45rem;border-radius:.5rem;margin-right:.3rem}.writing-radar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.writing-radar svg{width:7rem;height:7rem}.writing-bars{padding:0;list-style:none}.writing-bars li{display:flex;align-items:center;gap:.75rem}.writing-bars meter{accent-color:var(--green);width:min(11rem,35%)}.writing-work button[aria-pressed=true]{background:var(--bud)}@media(max-width:650px){.writing-pair,.writing-scores{grid-template-columns:minmax(0,1fr)}}
+
+.writing-fields { min-width:0 }
+.writing-work :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+  font:inherit; color:inherit; background:#fff; border:1px solid var(--line);
+  border-radius:12px; padding:.65rem .8rem; line-height:1.55; min-height:44px;
+}
+.writing-work textarea { resize:vertical }
+.writing-work :is(input,select,textarea):focus-visible { outline:2px solid #1f4d36; outline-offset:2px }
+.writing-work label { min-width:0 }
+
+.language-writing > label, .language-writing > details { margin-block:1rem }
+.language-writing details label { margin-block:.75rem }
+.language-writing details label:has(input[type=checkbox]) { display:flex; gap:.5rem; align-items:flex-start }
+.language-writing input[type=checkbox] { flex:none; width:1rem; accent-color:var(--green) }

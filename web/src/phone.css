@@ -1,0 +1,17 @@
+:root{color-scheme:light;font-variant-numeric:tabular-nums}
+body{margin:0 auto;min-height:100vh;background:radial-gradient(70% 420px at 42% 0%,rgba(190,232,92,.20),transparent 70%),#F7F8F3;color:#18221B;font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+.phone{padding:28px 0}.phone-brand{color:#2B5B40;font:600 23px "Segoe UI",sans-serif;letter-spacing:-.04em}
+h1{font-weight:600;letter-spacing:-.03em;margin:20px 0}
+form,section{background:rgba(255,255,255,.92);border:1px solid #E3E8DC;border-radius:24px;padding:18px;box-shadow:inset 0 1px rgba(255,255,255,.85);backdrop-filter:blur(18px) saturate(120%)}
+label{color:#536156;font-size:14px}input,textarea,select{box-sizing:border-box;display:block;width:100%;padding:10px 12px;border-radius:14px;background:#fcfdf9;border:1px solid #d5dece;margin:5px 0;color:#18221b}
+input[name=pin]{font:600 24px/1.5 monospace;letter-spacing:.4em}button{background:#2B5B40;color:white;border:0;padding:10px 20px;border-radius:999px;transition:transform 90ms}button:active{transform:scale(.968)}button:disabled{background:#e5e9df;color:#697168}section button{background:#EEF8D1;color:#1B3B24}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+
+.sheet{position:fixed;inset:auto 0 0;margin:0 auto;padding:6px 18px max(20px,env(safe-area-inset-bottom));width:100%;box-sizing:border-box;max-width:32rem;max-height:88dvh;border:1px solid #e3e8dc;border-radius:16px 16px 0 0;background:#fff;color:#18221b}
+.sheet form{padding:0;border:0;box-shadow:none;backdrop-filter:none}.sheet h2{font-size:20px;margin:6px 0}.sheet::backdrop{background:#18281d42}
+.note-heading{display:flex;align-items:center;gap:12px}.note-heading button{min-height:44px;padding-inline:12px;background:#eef8d1;color:#1b3b24}
+.sheet[open]{animation:slide .28s cubic-bezier(.32,.72,0,1)}.grabber{display:grid;place-items:center;width:100%;height:26px;padding:0;background:none;touch-action:none}.grabber i{width:38px;height:4px;border-radius:99px;background:#a4afa2}
+.phone:has(.sheet[open])>:is(h1,strong,button){transform:scale(.978);transition:transform .25s cubic-bezier(.32,.72,0,1)}
+@keyframes slide{from{opacity:.6;transform:translateY(70%)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}

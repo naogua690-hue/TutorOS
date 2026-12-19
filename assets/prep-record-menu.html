@@ -1,0 +1,22 @@
+<script>
+(() => {
+  if (document.tutorosPrepMenuBound) return;
+  document.tutorosPrepMenuBound = true;
+
+  function openMenu(event) {
+    if (!(event.target instanceof Element)) return;
+    const title = event.target.closest('[class*="st-key-job-open-"] button');
+    const row = title?.closest('[class*="st-key-job-record-"]');
+    const menu = row?.querySelector('[data-testid="stPopover"] button');
+    if (!menu || menu.disabled) return;
+    event.preventDefault();
+    menu.focus();
+    menu.click();
+  }
+
+  document.addEventListener('contextmenu', openMenu);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) openMenu(event);
+  });
+})();
+</script>

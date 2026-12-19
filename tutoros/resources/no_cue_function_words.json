@@ -1,0 +1,62 @@
+{
+  "contrast": [
+    ["The play starts not at six ____ at seven. Please change the time on the poster.", ["but"], "海报上的演出时间需要纠正，not ... but ... 连接被否定和正确的两个时间。", 1],
+    ["Grandma didn't keep the cracked bowl because it was valuable, ____ because my father had made it as a boy.", ["but"], "两个原因放在一起，前者被否定，后者才是留下旧碗的理由。", 2],
+    ["It isn't the price ____ the size that worries me. I can afford the desk, but it won't fit in my room.", ["but"], "买得起但放不下，not ... but ... 将价格与尺寸对照。", 2],
+    ["____ the path looked short on the map, it took us two hours to reach the top.", ["although", "though", "while"], "地图看似路短，实际走了两小时，空格引出让步或对照。", 1],
+    ["The café was full, ____ this small shop next door was almost empty.", ["but", "yet", "while", "whereas"], "对照两家店的人流，空格需要表达转折或对比。", 1],
+    ["The box is almost as big as our table, ____ it is light enough for a child to carry.", ["but", "yet", "although", "though"], "盒子体积很大却不重，两个事实构成转折。", 1],
+    ["The rain stopped before lunchtime, ____ the playground was still too wet for the match.", ["but", "yet", "although", "though"], "雨已停而场地依然过湿，两个事实形成转折。", 1],
+    ["____ nobody in the group had made a video before, their short film won first prize.", ["although", "though", "while"], "虽然没有经验，却获得一等奖，空处引出让步。", 2],
+    ["Some children chose to work quietly inside, ____ others preferred to work outside.", ["whereas", "while", "but"], "两组人在工作地点与方式上的选择形成对照。", 2],
+    ["The bag looked empty, ____ in fact it held every book on the list.", ["but", "yet"], "外表与实际情况相反；in fact 加强对照。", 1],
+    ["Eva is usually talkative, ____ her brother rarely says a word at dinner.", ["whereas", "while", "but"], "用对照连词比较两个不同人的习惯。", 2]
+  ],
+  "cause": [
+    ["The hall was so quiet ____ we could hear a pencil roll off a desk in the back row.", ["that"], "so quiet ... 引出安静到什么程度，that 从句给出观察到的结果。", 1],
+    ["Lily walked to the sports centre ____ she had missed the last bus.", ["because", "since", "as"], "错过末班车是步行去体育中心的原因。", 1],
+    ["The next stop was closed for repairs, ____ we got off one stop earlier as a result.", ["so"], "语境要求用连词说明结果，后半句是提前下车的结果。", 1],
+    ["I'm not asking ____ I doubt you; I'm asking because I need to know the exact time.", ["because"], "前后两处询问的动机形成对照，not because ... 说明被排除的原因。", 2],
+    ["No one can enter the room, ____ the only key is still locked inside.", ["because", "since", "as", "for"], "唯一钥匙无法取得是进不去的原因。", 2],
+    ["The trip went ahead not ____ the weather was good, but because the path had reopened.", ["because"], "not because ... but because ... 指明真正原因。", 2],
+    ["Nobody in our group had a ruler, ____ we asked the teacher to lend us one.", ["so"], "没有尺子是原因，向老师借尺子是结果。", 1],
+    ["The celebration ended early ____ the last bus left at six and most guests needed it.", ["because", "since", "as"], "乘末班车的需要解释提前结束活动。", 1],
+    ["The road to the beach was blocked by a fallen tree, ____ the driver took a different route.", ["so"], "树木堵路，结果车改道，空格连接原因和结果。", 1],
+    ["Why did you turn down the radio? ____ the baby was asleep.", ["Because", "Since", "As"], "后一句回答为什么调低音量，用原因连词。接受表示原因的常见异答。", 1],
+    ["The skates stayed in Mia's bag. It was ____ the ice rink was closed that nobody could skate that day.", ["because"], "强调滑冰场关闭是当天不能滑冰的原因。", 2],
+    ["____ Jade's phone battery was dead, she couldn't call home to say she was late.", ["Because", "Since", "As"], "手机没电是无法打电话的原因。", 1],
+    ["The water was not safe to drink, ____ we carried bottles from home.", ["so"], "水不能饮用是原因，从家里带水是结果。", 1]
+  ],
+  "parallel": [
+    ["Both the science club ____ the art club will use the hall after school.", ["and"], "both ... and ... 连接两个同时成立的成员。", 1],
+    ["Neither the old lock ____ the spare one worked, so the caretaker replaced both.", ["nor"], "neither ... nor ... 表示两把锁都无法使用。", 1],
+    ["We can either collect the photos today ____ ask Nina to bring them tomorrow.", ["or"], "either ... or ... 给出两项选择。", 1],
+    ["The book tells not only how the machine works ____ also who built it.", ["but"], "not only ... but also ... 连接两个并列的信息点。", 2],
+    ["You can visit either the village museum ____ the wildlife centre on Saturday, but there is no time for both.", ["or"], "either ... or ... 和后句不能两处都去相符。", 1],
+    ["Neither her alarm ____ the loud music woke her before seven.", ["nor"], "neither 与 nor 配对，两种声音均未叫醒她。", 1],
+    ["Both learning to repair a bike ____ riding it safely take practice.", ["and"], "both ... and ... 并列两个动名词短语。", 2],
+    ["Our club not only collects old toys ____ also teaches children to repair them.", ["but"], "not only ... but also ... 连接两个并列动作。", 2],
+    ["Either put the chairs back now ____ leave a message for the next group.", ["or"], "either ... or ... 并列两个祈使动作。", 2],
+    ["Neither what she said ____ how she said it hurt his feelings.", ["nor"], "neither ... nor ... 并列两个名词性结构。", 3],
+    ["Both the map on the first page ____ the notes at the back helped us find the pond.", ["and"], "both ... and ... 连接有共同作用的两项材料。", 2],
+    ["Aisha not only drew the posters ____ also printed a small map for visitors.", ["but"], "not only ... but also ... 连接已经完成的两件事。", 2]
+  ],
+  "preposition": [
+    ["Our school stayed open ____ spite of the heavy snow.", ["in"], "in spite of 表示尽管。", 2],
+    ["The library is due to reopen tomorrow, according ____ the notice on the gate.", ["to"], "according to 后接信息来源。", 1],
+    ["The map helped us find the pond, which is located ____ the library and the sports hall.", ["between"], "between ... and ... 标明两处地点之间。", 2],
+    ["The piano belongs ____ my aunt, but she lets me practise on it.", ["to"], "belong to 表示属于某人。", 1],
+    ["School rules give every club the same amount ____ time to set up.", ["of"], "an amount of 意为一定数量的。", 1],
+    ["Nina apologised ____ being late and said she would leave earlier next time.", ["for"], "apologise for 后接道歉原因。", 2],
+    ["A strong wind kept us ____ going outside until the rain stopped.", ["from"], "keep someone from doing 表示阻止某人做某事。", 2],
+    ["The sign warns visitors ____ the deep water just beyond the steps.", ["about", "of", "against"], "warn someone about 或 of 指出危险；warn someone against 可劝阻接近危险。", 2],
+    ["I have something in common ____ my neighbour: we both build model trains.", ["with"], "have something in common with 表示与某人有共同点。", 2],
+    ["Mia has been interested ____ making paper models since primary school.", ["in"], "interested in 后接感兴趣的事物。", 1],
+    ["Because of the rain, the result depends ____ whether the outdoor court dries by noon.", ["on", "upon"], "depend on 或 upon 表示取决于。", 2],
+    ["Although he was afraid ____ dogs, Bo helped the puppy find its owner.", ["of"], "afraid of 后接引起害怕的对象。", 1],
+    ["Chen succeeded ____ finding the original page after looking through three old books.", ["in"], "succeed in doing 表示成功做某事。", 2],
+    ["The shelf consisted ____ three wooden boards and some short nails.", ["of"], "consist of 引出组成部分。", 1],
+    ["The guide asked us to take care ____ the plants near the entrance.", ["of"], "take care of 表示照管。", 1],
+    ["Sam is responsible ____ checking that the door is locked before he leaves.", ["for"], "responsible for 后接职责事项。", 2]
+  ]
+}

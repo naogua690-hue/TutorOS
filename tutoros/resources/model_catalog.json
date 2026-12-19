@@ -1,0 +1,4 @@
+{
+  "DeepSeek": ["deepseek-v4-pro"],
+  "OpenAI": ["gpt-4.1-mini"]
+}

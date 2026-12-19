@@ -1,0 +1,58 @@
+.pe{max-width:1040px;margin:auto}.pe h1{margin-bottom:1.2rem}.pe h3{font-size:1rem;margin:1.2rem 0 .5rem}.pe fieldset{min-width:0;border:1px solid var(--line);padding:1.25rem;margin:0 0 1.2rem}.pe legend{padding:0 .45rem;color:var(--deep);font-size:1.18rem;font-weight:650}.pe label{display:grid;gap:.3rem;color:var(--muted);font-size:.9rem}.pe label input,.pe label select,.pe textarea{width:100%;min-width:0;background:white}.pe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.8rem}.pe-submit,.pe-actions,.pe-weight{display:flex;gap:.8rem;align-items:end;flex-wrap:wrap;margin-top:1rem}.pe-submit{align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:1rem}.pe-weight{margin-bottom:.5rem}.pe-weight label{max-width:210px}.pe-report{margin-bottom:1.2rem;padding:1.25rem}.pe-report-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.pe-radar{display:flex;align-items:center;flex-wrap:wrap}.pe-radar svg{width:180px;max-width:100%}.pe-radar td,.pe-radar th{padding:.25rem;text-align:left}.pe-hist{display:flex;align-items:flex-end;gap:.4rem;height:145px;border-bottom:1px solid var(--line)}.pe-hist>div{display:grid;justify-items:center;flex:1}.pe-hist i{width:68%;min-height:1px;background:var(--green);border-radius:4px 4px 0 0}.pe-hist small{white-space:nowrap}.pe-match{border-top:1px solid var(--line);padding:.7rem 0}.pe-match p{white-space:pre-wrap}.pe-error{color:var(--error)}.pe details{margin:.6rem 0}@media(max-width:640px){.pe-report-grid{grid-template-columns:1fr}.pe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pe fieldset{padding:.8rem}}
+.pe-radar figure{margin:0}.pe-radar figcaption{font-size:.8rem;color:var(--muted)}
+
+body:has(.pe){background:#f8f7f1}
+.pe{max-width:1320px;overflow-wrap:anywhere}
+.pe .panel{border:1px solid #dce4d8;border-radius:18px;background:white;padding:20px;min-width:0}
+.pe h1{font-size:clamp(23px,2.2vw,34px);letter-spacing:-.04em}
+.pe h2{font-size:18px;color:#1f4d36;margin:0 0 14px}
+.pe h3{font-size:15px}
+.pe input:not([type=checkbox]),.pe textarea,.pe select{appearance:none;border:1px solid #cdd8cc;border-radius:12px;padding:8px 10px;background-color:white;line-height:1.45}
+.pe select{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='none' stroke='%23536156' d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-position:right 10px center;background-repeat:no-repeat}
+.pe button{border-radius:999px;border:1px solid #cbd9ca;background:white;color:#1f4d36}
+.pe button.primary,.pe-formats button:first-child{background:#1f4d36;color:white}
+.pe button:disabled{opacity:.6}
+.pe-segments{display:inline-flex;max-width:100%;padding:3px;background:#f2f4ef;border-radius:999px}
+.pe-segments button{background:transparent;border:0;font-size:13px;padding:7px 12px}
+.pe-segments button[aria-pressed=true]{background:#e0efc7;color:#234d32;font-weight:650}
+.pe-instruction{margin:14px 0}
+.pe-instruction textarea{min-height:84px;resize:vertical}
+.pe-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0}
+.pe-controls>label:first-child{flex:1;min-width:130px}.pe-controls input[type=number]{width:74px}
+.pe label.pe-toggle{display:flex;align-items:center;gap:7px;padding:8px 0;cursor:pointer}
+.pe-toggle input[type=checkbox]{appearance:none;flex:none;width:34px;height:20px;border:1px solid #9caa9c;border-radius:99px;background:radial-gradient(circle at 9px center,white 6px,transparent 7px),#a5b0a4;margin:0}
+.pe-toggle input:checked{background:radial-gradient(circle at 24px center,white 6px,transparent 7px),#376e49}
+.pe summary{cursor:pointer;color:#47634c;font-weight:550}.pe-advanced>summary{padding:8px 0}.pe-submit{justify-content:flex-start;align-items:center}.pe-submit small{margin-left:auto}
+.pe-busy-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:var(--bud);color:var(--deep);margin:10px 0 0}
+.pe-variants{margin-top:16px}
+.pe-results{display:grid;grid-template-columns:minmax(0,7fr) minmax(235px,3fr);gap:16px;align-items:start}
+.pe-results aside{display:grid;position:sticky;top:12px;gap:12px;min-width:0}
+.pe-heading,.pe-shortfall{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pe-heading h2{margin:0}.pe-sheet article{border-top:1px solid #e0e7dd;padding:15px 6px;white-space:pre-wrap}.pe-sheet article p{margin:5px 0 9px}
+.pe-sheet article button{font-size:12px;padding:4px 12px}.pe-badge,.pe-shortfall,.pe-answer{background:#eff6e4;color:#345632}
+.pe-badge{border-radius:99px;padding:2px 9px;font-size:11px}.pe-shortfall,.pe-answer{padding:12px;border-radius:12px;margin:10px 0}
+.pe-changed{background:#e5f3ce;box-shadow:inset 3px 0 #789f57}
+.pe-formats{display:flex;gap:8px;margin-top:10px}.pe-formats button{flex:1}.pe-export .pe-segments{display:flex}.pe-export .pe-segments button{flex:1;white-space:nowrap;padding:6px 4px;font-size:12px}
+.pe-health p{font-size:13px;margin:6px 0}.pe-hist{height:70px}.pe-maintenance{margin-top:18px!important}.pe-maintenance fieldset.panel{padding:15px 0 0;border:0}
+@media(min-width:741px){body:has(.pe) .app-bar{position:relative}body:has(.pe) nav{position:absolute;bottom:auto}}
+@media(max-width:740px){
+  .pe-results{grid-template-columns:minmax(0,1fr)}
+  .pe .panel{padding:14px}
+  .pe-results aside{position:static}
+  .pe-controls{gap:8px}
+  .pe-segments button{padding:6px 9px}
+  .pe-instruction{margin:10px 0}
+  body:has(.pe) nav{position:static;max-width:100%;min-height:0;flex-wrap:wrap;overflow:visible;padding:6px 10px}
+}
+.pe-options-short{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px}
+@media(max-width:740px){
+  .pe-options-short{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.pe label,.pe .pe-grid>*,.pe .pe-weight>*{min-width:0}
+.pe select{max-width:100%;text-overflow:ellipsis}
+.pe .pe-advanced .pe-controls>label{flex:0 1 86px;min-width:0}
+.pe .pe-advanced .pe-controls input{width:100%}
+.pe .pe-segments,.pe .pe-heading,.pe .pe-shortfall,.pe .rule-title{flex-wrap:wrap}
+.pe .rule-title .rule-trigger,.pe .pe-shortfall button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.pe .pe-weight label:first-child{flex:1 1 180px;max-width:420px}
+.pe .pe-weight label:nth-child(2){flex:0 0 84px}

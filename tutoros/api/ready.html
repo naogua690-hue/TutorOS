@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TutorOS 本地服务</title><style>body{font:16px system-ui;max-width:42rem;margin:2rem auto;padding:0 1rem}button,select{font:inherit}a,button{margin-right:.6rem}img{width:160px}section{margin:2rem 0}</style>
+<main><h1>TutorOS 本地服务</h1><a href="/api/v1/system/health">服务状态</a><a href="/api/v1/system/diagnostics" download>下载脱敏诊断</a>
+<section><h2>无 Key 演示</h2><button id="preview">预览数学样卷</button>
+<div id="sample" hidden><h3></h3><p></p><img alt="直角三角形 ABC 的高 AD" loading="lazy"><ol></ol><a href="/api/v1/demo/word/student">学生卷</a><a href="/api/v1/demo/word/teacher">教师版</a><a href="/api/v1/demo/word/teacher_quick">教师速查版</a><p><button id="variant">体验锁图换题</button><button id="feedback">查看速记反馈示例</button></p><p id="example"></p></div></section>
+<section><h2>手机速记</h2><label>本机网络地址 <select id="address"></select></label>
+<button id="toggle" disabled>开启手机连入</button><div id="pair" hidden><p></p><img alt="手机速记二维码"></div></section>
+<details><summary>数据迁移</summary><p><a href="/api/v1/system/data/export" download>导出教学数据 ZIP</a></p>
+<form id="inspect"><label>迁移包 <input name="archive" type="file" accept=".zip" required></label><button>检查迁移包</button></form>
+<p id="counts"></p><button hidden id="restore">备份当前数据并恢复</button></details>
+<details><summary>应用更新</summary><p id="version"></p><button id="check">检查更新</button><button id="online" hidden>安装更新并重启</button>
+<form id="patch"><p><label>本地补丁 ZIP <input name="archive" type="file" accept=".zip" required></label></p>
+<label>版本 <input name="version" placeholder="3.0.1" required></label><label>最低运行时 <input name="minimum" value="3.14.10-r1" required></label>
+<p><label>发布者提供的 SHA-256 <input name="hash" pattern="[a-fA-F0-9]{64}" required></label></p><button>校验本地补丁并重启</button></form></details>
+<p id="notice" role="status"></p></main>
+<script>
+const button=document.querySelector('#toggle'), addr=document.querySelector('#address'), pair=document.querySelector('#pair'), notice=document.querySelector('#notice');
+let enabled=false;
+async function json(path,options){const r=await fetch(path,options), body=await r.json();if(!r.ok)throw Error(body.detail||'请求失败。');return body}
+function render(state){enabled=state.enabled;button.disabled=false;button.textContent=enabled?'关闭手机连入':'开启手机连入';pair.hidden=!enabled;
+ if(enabled){pair.querySelector('p').textContent=state.url+'　PIN '+state.pin;pair.querySelector('img').src='/api/v1/system/mobile/qr?ts='+Date.now()}else{pair.querySelector('p').textContent='';pair.querySelector('img').removeAttribute('src')}}
+async function load(){try{const s=await json('/api/v1/system/mobile');addr.replaceChildren(...s.addresses.map(ip=>new Option(ip,ip)));render(s)}catch(e){notice.textContent=e.message}}
+button.onclick=async()=>{button.disabled=true;notice.textContent='';try{const s=await json('/api/v1/system/mobile',enabled?{method:'DELETE'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address:addr.value||null})});render(s)}catch(e){notice.textContent=e.message;button.disabled=false}};
+document.querySelector('#preview').onclick=async()=>{try{const s=await json('/api/v1/demo/paper'), box=document.querySelector('#sample');box.querySelector('h3').textContent=s.material.title;const item=s.material.math_items[0];box.querySelector('p').textContent=item.stem+' '+item.payload.content.filter(b=>b.type==='math').map(b=>b.source).join(' ');
+box.querySelector('img').src='/api/v1/demo/figure';box.querySelector('ol').replaceChildren(...(item.payload.subparts||[]).map(p=>{const li=document.createElement('li');li.textContent=p.text;return li}));box.hidden=false}catch(e){notice.textContent=e.message}};
+let variant=false;
+document.querySelector('#variant').onclick=async()=>{try{const s=await json('/api/v1/demo/locked-example?size='+(variant?'variant':'original'));document.querySelector('#example').textContent=s.stem+'　参考答案 '+s.answer;variant=!variant;document.querySelector('#variant').textContent='保留原图，再换一组数字'}catch(e){notice.textContent=e.message}};
+document.querySelector('#feedback').onclick=async()=>{try{const s=await json('/api/v1/demo/feedback');document.querySelector('#example').textContent='课堂原话　'+s.raw+'　　示例反馈　'+s.text}catch(e){notice.textContent=e.message}};
+let restoreKey=null;
+const inspect=document.querySelector('#inspect'), restore=document.querySelector('#restore'), patch=document.querySelector('#patch');
+inspect.onchange=()=>{restoreKey=null;restore.hidden=true;document.querySelector('#counts').textContent=''};
+inspect.onsubmit=async e=>{e.preventDefault();restore.hidden=true;try{const s=await json('/api/v1/system/data/inspect',{method:'POST',headers:{'Content-Type':'application/zip'},body:inspect.elements.archive.files[0]});
+ restoreKey={token:s.token,sha256:s.sha256};document.querySelector('#counts').textContent='迁移包内有 '+s.counts.students+' 位学生、'+s.counts.lessons+' 条课堂记录。';restore.hidden=false
+}catch(err){notice.textContent=err.message}};
+restore.onclick=async()=>{if(!restoreKey||!confirm('恢复将替换当前教学数据库。确认先备份并重启恢复？'))return;
+try{await json('/api/v1/system/data/restore',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(restoreKey)});notice.textContent='已确认，正在重启恢复。'}catch(e){notice.textContent=e.message}};
+const ver=document.querySelector('#version'), online=document.querySelector('#online');
+document.querySelector('#check').onclick=async()=>{online.hidden=true;try{
+ const [state,release]=await Promise.all([json('/api/v1/system/update'),json('/api/v1/system/release')]);ver.textContent='当前 '+state.version+'，发布版本 '+release.version+'。'+release.changelog.join(' ');
+ online.hidden=!state.supervised||release.version===state.version||release.requires_full_package;if(release.requires_full_package)notice.textContent='此版本需使用完整便携包。'
+}catch(e){notice.textContent=e.message}};
+online.onclick=async()=>{try{await json('/api/v1/system/update/online',{method:'POST'});notice.textContent='已校验，正在重启。'}catch(e){notice.textContent=e.message}};
+patch.onsubmit=async e=>{e.preventDefault();const f=patch.elements,p=new URLSearchParams({version:f.version.value,min_runtime_version:f.minimum.value,sha256:f.hash.value});
+try{await json('/api/v1/system/update/local?'+p,{method:'POST',headers:{'Content-Type':'application/zip'},body:f.archive.files[0]});notice.textContent='补丁已校验，正在重启。'}catch(err){notice.textContent=err.message}};
+json('/api/v1/system/update').then(s=>{ver.textContent='当前版本 '+s.version;patch.hidden=!s.supervised}).catch(e=>{notice.textContent=e.message});
+load();
+</script></html>

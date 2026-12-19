@@ -1,0 +1,26 @@
+.pack-directory,
+.pack-directory .pack-units-fieldset,
+.pack-directory .pack-unit-group,
+.pack-directory .pack-unit-grid,
+.pack-directory .pack-unit-item {
+  min-width: 0;
+}
+.pack-directory legend,
+.pack-directory .pack-unit-title,
+.pack-directory .pack-unit-item span,
+.pack-directory .pack-unit-group-head strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.55;
+}
+.pack-directory .pack-unit-group-head {
+  flex-wrap: wrap;
+}
+.pack-directory .pack-unit-title {
+  font-size: 14px;
+}
+.pack-directory .pack-unit-item input {
+  margin-top: 2px;
+}
