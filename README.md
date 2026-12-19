@@ -45,4 +45,4 @@ TutorOS 尝试把学生档案、备课、命题、课堂记录、复测和家长
 
 [教育技能集](https://github.com/naogua690-hue/TutorOS-Education-Skills) 单独维护命题设计和教学经验提炼方法。后续计划在 TutorOS Paper 完善后另行发布和维护。本仓库保留为阶段性参照。
 
-自有代码暂未授予对外使用许可，第三方组件沿用随附许可。
+本项目自有内容采用 [MIT 许可证](LICENSE)。第三方组件和资料沿用各自随附的许可。
